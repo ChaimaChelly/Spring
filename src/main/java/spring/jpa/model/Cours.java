@@ -35,6 +35,22 @@ public class Cours {
 	)
 	private List<Groupe> groupes;
 
+	public Formateur getFormateur() {
+		return formateur;
+	}
+
+	public void setFormateur(Formateur formateur) {
+		this.formateur = formateur;
+	}
+
+	public List<Groupe> getGroupes() {
+		return groupes;
+	}
+
+	public void setGroupes(List<Groupe> groupes) {
+		this.groupes = groupes;
+	}
+
 	public Cours(Long id, String code, String description) {
 		super();
 		this.id = id;

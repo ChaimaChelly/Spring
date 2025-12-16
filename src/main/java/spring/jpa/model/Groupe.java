@@ -6,8 +6,7 @@ import lombok.*;
 import java.util.List;
 
 @Entity
-@Getter
-@Setter
+
 @NoArgsConstructor
 @AllArgsConstructor
 public class Groupe {
@@ -19,7 +18,47 @@ public class Groupe {
     private String code;
     private String description;
 
-    @ManyToMany
+    public String getCode() {
+		return code;
+	}
+
+	public void setCode(String code) {
+		this.code = code;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+	public List<Etudiant> getEtudiants() {
+		return etudiants;
+	}
+
+	public void setEtudiants(List<Etudiant> etudiants) {
+		this.etudiants = etudiants;
+	}
+
+	public List<Cours> getCours() {
+		return cours;
+	}
+
+	public void setCours(List<Cours> cours) {
+		this.cours = cours;
+	}
+
+	public List<Seance> getSeances() {
+		return seances;
+	}
+
+	public void setSeances(List<Seance> seances) {
+		this.seances = seances;
+	}
+
+	@ManyToMany
     @JoinTable(
         name = "groupe_etudiant",
         joinColumns = @JoinColumn(name = "groupe_id"),

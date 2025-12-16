@@ -6,16 +6,12 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Getter
-@Setter
+
 @NoArgsConstructor
 @AllArgsConstructor
 public class Etudiant extends Utilisateur {
-
-    @Column(unique = true, nullable = false)
-    private String matricule;
-
-    private LocalDate dateInscription;
+	
+	private LocalDate dateInscription;
 
     @ManyToMany(mappedBy = "etudiants")
     private List<Groupe> groupes;
@@ -43,6 +39,41 @@ public class Etudiant extends Utilisateur {
 		// TODO Auto-generated method stub
 		
 	}
+	@Column(unique = true, nullable = false)
+    private String matricule;
+
+    public String getMatricule() {
+		return matricule;
+	}
+
+	public void setMatricule(String matricule) {
+		this.matricule = matricule;
+	}
+
+	public List<Groupe> getGroupes() {
+		return groupes;
+	}
+
+	public void setGroupes(List<Groupe> groupes) {
+		this.groupes = groupes;
+	}
+
+	public List<Inscription> getInscriptions() {
+		return inscriptions;
+	}
+
+	public void setInscriptions(List<Inscription> inscriptions) {
+		this.inscriptions = inscriptions;
+	}
+
+	public List<Note> getNotes() {
+		return notes;
+	}
+
+	public void setNotes(List<Note> notes) {
+		this.notes = notes;
+	}
+
 }
 
 

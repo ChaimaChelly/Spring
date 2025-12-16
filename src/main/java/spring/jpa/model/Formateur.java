@@ -5,15 +5,30 @@ import lombok.*;
 import java.util.List;
 
 @Entity
-@Getter
-@Setter
+
 @NoArgsConstructor
 @AllArgsConstructor
 public class Formateur extends Utilisateur {
 
     private String biographie;
 
-    @ManyToOne
+    public Specialite getSpecialite() {
+		return specialite;
+	}
+
+	public void setSpecialite(Specialite specialite) {
+		this.specialite = specialite;
+	}
+
+	public List<Cours> getCours() {
+		return cours;
+	}
+
+	public void setCours(List<Cours> cours) {
+		this.cours = cours;
+	}
+
+	@ManyToOne
     @JoinColumn(name = "specialite_id")
     private Specialite specialite;
 

@@ -13,16 +13,45 @@ public class Note {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    @Getter
-    @Setter
     private Double valeur;
 
     @Enumerated(EnumType.STRING)
-    @Getter
-    @Setter
+    
     private TypeNote type;
 
-    @ManyToOne
+    public Double getValeur() {
+		return valeur;
+	}
+
+	public void setValeur(Double valeur) {
+		this.valeur = valeur;
+	}
+
+	public TypeNote getType() {
+		return type;
+	}
+
+	public void setType(TypeNote type) {
+		this.type = type;
+	}
+
+	public Etudiant getEtudiant() {
+		return etudiant;
+	}
+
+	public void setEtudiant(Etudiant etudiant) {
+		this.etudiant = etudiant;
+	}
+
+	public Cours getCours() {
+		return cours;
+	}
+
+	public void setCours(Cours cours) {
+		this.cours = cours;
+	}
+
+	@ManyToOne
     @JoinColumn(name = "etudiant_id")
     private Etudiant etudiant;
 

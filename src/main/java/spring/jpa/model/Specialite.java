@@ -33,4 +33,14 @@ public class Specialite {
 		// TODO Auto-generated method stub
 		
 	}
+
+	public void setNom(String string) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void setDescription(String string) {
+		// TODO Auto-generated method stub
+		
+	}
 }
